@@ -16,3 +16,6 @@
 *.key
 *.pem
 .env
+
+# project personal
+.config/dunst/dunstrc.d/50-consist.conf

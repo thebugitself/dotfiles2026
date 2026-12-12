@@ -12,6 +12,12 @@ hl.layer_rule({
     animation = "popin 85%",
 })
 
+-- Notifikasi dunst: meluncur masuk dari kanan (gaya Persona 5)
+hl.layer_rule({
+    match = { namespace = "notifications" },
+    animation = "slide right",
+})
+
 -- Opacity rule for regular apps (user apps + 43PR apps)
 hl.window_rule({
     name = "opacity-apps",

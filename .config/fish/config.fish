@@ -12,6 +12,9 @@ if status is-interactive
     
     # Tambahkan path untuk tools pentest jika ada (opsional)
     # set -gx PATH $PATH /path/ke/folder/tools/kamu
+
+    # Pentest/CTF shortcuts
+    alias sqlmap='python3 /opt/sqlmap-dev/sqlmap.py'
 end
 
 
@@ -19,3 +22,5 @@ end
 set -gx PATH "/home/len/.local/bin" $PATH
 
 fish_add_path /home/len/.spicetify
+
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv fish)"

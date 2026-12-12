@@ -13,14 +13,14 @@ vpn_ip=$(ip -4 addr show 2>/dev/null | awk '
     in_vpn && /inet /{print $2; exit}
 ' | cut -d/ -f1)
 if [ -n "$vpn_ip" ]; then
-    echo "$VPN_ICON $vpn_ip"
+    echo "$VPN_ICON  $vpn_ip"
     exit 0
 fi
 
 # 2) WiFi (wlan0)
 wifi_ip=$(ip -4 addr show wlan0 2>/dev/null | awk '/inet /{print $2}' | cut -d/ -f1 | head -1)
 if [ -n "$wifi_ip" ]; then
-    echo "$WIFI_ICON $wifi_ip"
+    echo "$WIFI_ICON  $wifi_ip"
     exit 0
 fi
 
@@ -29,7 +29,7 @@ eth_iface=$(ip route | awk '/^default/{print $5; exit}')
 if [ -n "$eth_iface" ]; then
     eth_ip=$(ip -4 addr show "$eth_iface" 2>/dev/null | awk '/inet /{print $2}' | cut -d/ -f1 | head -1)
     if [ -n "$eth_ip" ]; then
-        echo "$ETH_ICON $eth_ip"
+        echo "$ETH_ICON  $eth_ip"
         exit 0
     fi
 fi

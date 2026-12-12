@@ -16,8 +16,19 @@ hl.env("WLR_NO_HARDWARE_CURSORS", "1")
 hl.env("GTK_THEME", "Adwaita:dark")
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 hl.env("NVD_BACKEND", "direct")
-hl.env("AQ_DRM_DEVICES", "/dev/dri/card2:/dev/dri/card1")
-hl.env("WLR_DRM_DEVICES", "/dev/dri/card2:/dev/dri/card1")
+-- NVIDIA first: HDMI-A-1 is wired to the dGPU, so it must be the primary renderer
+-- (Intel-primary made HDMI go through a cross-GPU blit -> black screen).
+-- Uses stable udev symlinks (/etc/udev/rules.d/61-hypr-gpu.rules); falls back to cardN.
+local function exists(p)
+  local ok, f = pcall(io.open, p, "r")
+  if ok and f then f:close() return true end
+  return false
+end
+if exists("/dev/dri/nvidia-dgpu") and exists("/dev/dri/intel-igpu") then
+  hl.env("AQ_DRM_DEVICES", "/dev/dri/nvidia-dgpu:/dev/dri/intel-igpu")
+else
+  hl.env("AQ_DRM_DEVICES", "/dev/dri/card1:/dev/dri/card2")
+end
 hl.env("XCURSOR_SIZE", "18")
 hl.env("QT_QPA_PLATFORM", "wayland")
 hl.env("MOZ_ENABLE_WAYLAND", "1")
@@ -41,6 +52,7 @@ hl.on("hyprland.start", function()
 
     hl.exec_cmd("mkdir -p /home/len/.cache/awww && awww-daemon")
     hl.exec_cmd("sleep 2 && awww img /home/len/Wallpapers/2.jpg")
+    -- hl.exec_cmd([[mpvpaper -vs -o "no-audio loop hwdec=auto" '*' /home/len/Wallpapers/night-city-pixel-moewalls-com.mp4]])
 end)
 
 ---- INPUT ----

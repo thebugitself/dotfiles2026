@@ -7,7 +7,7 @@
 
     "modules-left": ["hyprland/workspaces", "custom/uptime", "cpu", "custom/gpu", "memory", "temperature"],
     "modules-center": ["clock"],
-    "modules-right": ["battery", "custom/network", "mpris", "pulseaudio", "custom/power"],
+    "modules-right": ["battery", "custom/network", "tray", "mpris", "pulseaudio", "custom/power"],
 
     "hyprland/workspaces": {
         "format": "{icon} {windows}",
@@ -37,6 +37,10 @@
             "class<burp": "",
             "class<kitty>": ""
         }
+    },
+
+    "tray": {
+    "spacing": 10
     },
 
     "custom/uptime": {
